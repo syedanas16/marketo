@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MARKETO</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    color:#111;
+}
+
+/* HEADER */
+
+header{
+    background:#111;
+    color:white;
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h1{
+    font-size:30px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+}
+
+nav a:hover{
+    color:#ff4d00;
+}
+
+
+/* HERO */
+
+.hero{
+    background:linear-gradient(135deg,#222,#555);
+    color:white;
+    padding:60px 7% 35px;
+}
+
+.hero h2{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.hero-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.shop-btn{
+    background:#ff4d00;
+    color:white;
+    text-decoration:none;
+    padding:14px 25px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+
+/* SEARCH */
+
+.search-box{
+    display:flex;
+    gap:6px;
+}
+
+.search-box input{
+    width:300px;
+    height:45px;
+    padding:0 15px;
+    border:none;
+    border-radius:8px;
+    outline:none;
+    font-size:15px;
+}
+
+.search-box button{
+    height:45px;
+    padding:0 18px;
+    border:none;
+    border-radius:8px;
+    background:#ff4d00;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+
+/* PRODUCTS */
+
+.products{
+    padding:50px 7%;
+}
+
+.products h2{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:35px;
+}
+
+.product-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+
+/* PRODUCT CARD */
+
+.product{
+    background:white;
+    padding:18px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.10);
+
+    display:flex;
+    flex-direction:column;
+
+    min-height:390px;
+}
+
+
+/* MAIN PRODUCT IMAGE */
+
+.product-main{
+    width:100%;
+    height:180px;
+
+    object-fit:contain;
+
+    border-radius:10px;
+    cursor:pointer;
+}
+
+
+/* PLACEHOLDER */
+
+.placeholder{
+    width:100%;
+    height:180px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#f1f1f1;
+    border-radius:10px;
+
+    font-size:45px;
+}
+
+
+/* THUMBNAILS */
+
+.thumbnails{
+    height:58px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    gap:6px;
+
+    margin-top:8px;
+
+    flex-wrap:wrap;
+
+    overflow:hidden;
+}
+
+.thumbnails img{
+    width:48px;
+    height:48px;
+
+    object-fit:contain;
+
+    border-radius:5px;
+
+    cursor:pointer;
+
+    border:2px solid transparent;
+}
+
+.thumbnails img:hover{
+    border-color:#ff4d00;
+}
+
+
+/* PRODUCT NAME */
+
+.product h3{
+    margin:14px 0 8px;
+    min-height:24px;
+}
+
+
+/* PRICE */
+
+.price{
+    font-size:19px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+
+/* BUY BUTTON */
+
+.buy-btn{
+    width:100%;
+
+    background:#111;
+    color:white;
+
+    border:none;
+
+    padding:11px 24px;
+
+    border-radius:7px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    margin-top:auto;
+}
+
+.buy-btn:hover{
+    background:#ff4d00;
+}
+
+
+/* FULL IMAGE VIEWER */
+
+.viewer{
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.94);
+
+    z-index:3000;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+.viewer img{
+    max-width:75%;
+    max-height:75%;
+
+    object-fit:contain;
+}
+
+.viewer-close{
+    position:absolute;
+
+    top:15px;
+    right:30px;
+
+    color:white;
+
+    font-size:45px;
+
+    cursor:pointer;
+}
+
+.viewer-prev,
+.viewer-next{
+    position:absolute;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    background:#ff4d00;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    padding:12px 20px;
+
+    font-size:25px;
+
+    cursor:pointer;
+}
+
+.viewer-prev{
+    left:25px;
+}
+
+.viewer-next{
+    right:25px;
+}
+
+
+/* ORDER FORM */
+
+#orderForm{
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.7);
+
+    align-items:center;
+
+    justify-content:center;
+
+    z-index:4000;
+}
+
+.order-box{
+    background:white;
+
+    width:90%;
+
+    max-width:450px;
+
+    padding:30px;
+
+    border-radius:15px;
+}
+
+.order-box h2{
+    margin-bottom:10px;
+}
+
+.order-box input,
+.order-box textarea{
+    width:100%;
+
+    padding:12px;
+
+    margin:8px 0;
+
+    border:1px solid #ccc;
+
+    border-radius:6px;
+}
+
+.order-box textarea{
+    height:100px;
+
+    resize:none;
+}
+
+.place-order{
+    width:100%;
+
+    padding:13px;
+
+    background:#ff4d00;
+
+    color:white;
+
+    border:none;
+
+    border-radius:7px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+}
+
+.close{
+    float:right;
+
+    font-size:28px;
+
+    cursor:pointer;
+}
+
+
+/* FOOTER */
+
+footer{
+    background:#111;
+
+    color:white;
+
+    text-align:center;
+
+    padding:25px;
+
+    margin-top:30px;
+}
+
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .product-container{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:600px){
+
+    .hero-bottom{
+        flex-direction:column;
+
+        gap:20px;
+    }
+
+    .search-box input{
+        width:220px;
+    }
+
+    .product-container{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+<h1>MARKETO</h1>
+
+<nav>
+
+<a href="#">Home</a>
+
+<a href="#products">Products</a>
+
+<a href="#contact">Contact</a>
+
+</nav>
+
+</header>
+
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h2>Welcome to MARKETO</h2>
+
+<p>Best products at amazing prices</p>
+
+<div class="hero-bottom">
+
+<a href="#products" class="shop-btn">
+Shop Now
+</a>
+
+
+<div class="search-box">
+
+<input
+type="search"
+id="searchInput"
+placeholder="Search products..."
+oninput="searchProducts()"
+>
+
+<button onclick="searchProducts()">
+🔍
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- PRODUCTS -->
+
+<section class="products" id="products">
+
+<h2>Our Products</h2>
+
+<div class="product-container">
+
+
+
+<!-- AIRPODS -->
+
+<div class="product">
+
+<img
+id="airpodsMain"
+class="product-main"
+src="images/airpods1.jpg"
+alt="AirPods"
+onclick="openGallery('airpods',0)"
+>
+
+<div class="thumbnails">
+
+<img src="images/airpods1.jpg"
+onclick="changeImage('airpods',0)">
+
+<img src="images/airpods2.jpg"
+onclick="changeImage('airpods',1)">
+
+<img src="images/airpods3.jpg"
+onclick="changeImage('airpods',2)">
+
+<img src="images/airpods4.jpg"
+onclick="changeImage('airpods',3)">
+
+</div>
+
+<h3>AirPods</h3>
+
+<p class="price">
+Rs. 2,999
+</p>
+
+<button
+class="buy-btn"
+onclick="openOrderForm('AirPods')">
+Buy Now
+</button>
+
+</div>
+
+
+
+<!-- BEME BUDS PRO 2 MAX -->
+
+<div class="product">
+
+<img
+id="bemeBudsMain"
+class="product-main"
+src="images/bemebuds1.webp"
+alt="BEME Buds Pro 2 Max"
+onclick="openGallery('bemeBuds',0)"
+>
+
+<div class="thumbnails">
+
+<img src="images/bemebuds1.webp"
+onclick="changeImage('bemeBuds',0)">
+
+<img src="images/bemebuds2.webp"
+onclick="changeImage('bemeBuds',1)">
+
+<img src="images/bemebuds3.jpg"
+onclick="changeImage('bemeBuds',2)">
+
+<img src="images/bemebuds4.webp"
+onclick="changeImage('bemeBuds',3)">
+
+<img src="images/bemebuds5.webp"
+onclick="changeImage('bemeBuds',4)">
+
+<img src="images/bemebuds6.webp"
+onclick="changeImage('bemeBuds',5)">
+
+<img src="images/bemebuds7.webp"
+onclick="changeImage('bemeBuds',6)">
+
+</div>
+
+<h3>BEME Buds Pro 2 Max</h3>
+
+<p class="price">
+Rs. 7,999
+</p>
+
+<button
+class="buy-btn"
+onclick="openOrderForm('BEME Buds Pro 2 Max')">
+Buy Now
+</button>
+
+</div>
+
+
+
+<!-- AUDIONIC AIRPODS -->
+
+<div class="product">
+
+<img
+id="audionicMain"
+class="product-main"
+src="images/audionic1.webp"
+alt="Audionic AirPods"
+onclick="openGallery('audionic',0)"
+>
+
+<div class="thumbnails">
+
+<img src="images/audionic1.webp"
+onclick="changeImage('audionic',0)">
+
+<img src="images/audionic2.webp"
+onclick="changeImage('audionic',1)">
+
+<img src="images/audionic3.webp"
+onclick="changeImage('audionic',2)">
+
+<img src="images/audionic4.webp"
+onclick="changeImage('audionic',3)">
+
+<img src="images/audionic5.webp"
+onclick="changeImage('audionic',4)">
+
+<img src="images/audionic6.webp"
+onclick="changeImage('audionic',5)">
+
+</div>
+
+<h3>Audionic AirPods</h3>
+
+<p class="price">
+Rs. 4,999
+</p>
+
+<button
+class="buy-btn"
+onclick="openOrderForm('Audionic AirPods')">
+Buy Now
+</button>
+
+</div>
+
+
+
+<!-- TWS AIRPODS -->
+
+<div class="product">
+
+<div class="placeholder">
+🎧
+</div>
+
+<h3>TWS AirPods</h3>
+
+<p class="price">
+Rs. 1,499
+</p>
+
+<button
+class="buy-btn"
+onclick="openOrderForm('TWS AirPods')">
+Buy Now
+</button>
+
+</div>
+
+
+
+<!-- AIRPODS PRO BLACK -->
+
+<div class="product">
+
+<img
+id="airpodsBlackMain"
+class="product-main"
+src="images/airpodsblack1.jpg"
+alt="AirPods Pro Black"
+onclick="openGallery('airpodsblack',0)"
+>
+
+<div class="thumbnails">
+
+<img src="images/airpodsblack1.jpg"
+onclick="changeImage('airpodsblack',0)">
+
+<img src="images/airpodsblack2.jpg"
+onclick="changeImage('airpodsblack',1)">
+
+<img src="images/airpodsblack3.jpg"
+onclick="changeImage('airpodsblack',2)">
+
+<img src="images/airpodsblack4.jpg"
+onclick="changeImage('airpodsblack',3)">
+
+</div>
+
+<h3>AirPods Pro Black</h3>
+
+<p class="price">
+Rs. 2,999
+</p>
+
+<button
+class="buy-btn"
+onclick="openOrderForm('AirPods Pro Black')">
+Buy Now
+</button>
+
+</div>
+
+
+
+<!-- SMART WATCH -->
+
+<div class="product">
+
+<img
+id="watchMain"
+class="product-main"
+src="images/watch1.jpg"
+alt="Smart Watch"
+onclick="openGallery('watch',0)"
+>
+
+<div class="thumbnails">
+
+<img src="images/watch1.jpg"
+onclick="changeImage('watch',0)">
+
+<img src="images/watch2.jpg"
+onclick="changeImage('watch',1)">
+
+<img src="images/watch3.jpg"
+onclick="changeImage('watch',2)">
+
+<img src="images/watch4.jpg"
+onclick="changeImage('watch',3)">
+
+</div>
+
+<h3>Smart Watch</h3>
+
+<p class="price">
+Rs. 12,999
+</p>
+
+<button
+class="buy-btn"
+onclick="openOrderForm('Smart Watch')">
+Buy Now
+</button>
+
+</div>
+
+
+
+<!-- POWER BANK -->
+
+<div class="product">
+
+<img
+id="powerbankMain"
+class="product-main"
+src="images/powerbank1.jpg"
+alt="Power Bank"
+onclick="openGallery('powerbank',0)"
+>
+
+<div class="thumbnails">
+
+<img src="images/powerbank1.jpg"
+onclick="changeImage('powerbank',0)">
+
+<img src="images/powerbank2.jpg"
+onclick="changeImage('powerbank',1)">
+
+<img src="images/powerbank3.jpg"
+onclick="changeImage('powerbank',2)">
+
+<img src="images/powerbank4.jpg"
+onclick="changeImage('powerbank',3)">
+
+</div>
+
+<h3>Power Bank</h3>
+
+<p class="price">
+Rs. 2,499
+</p>
+
+<button
+class="buy-btn"
+onclick="openOrderForm('Power Bank')">
+Buy Now
+</button>
+
+</div>
+
+
+
+<!-- HEADPHONES -->
+
+<div class="product">
+
+<img
+id="headphonesMain"
+class="product-main"
+src="images/headphones1.jpg"
+alt="Headphones"
+onclick="openGallery('headphones',0)"
+>
+
+<div class="thumbnails">
+
+<img src="images/headphones1.jpg"
+onclick="changeImage('headphones',0)">
+
+<img src="images/headphones2.jpg"
+onclick="changeImage('headphones',1)">
+
+<img src="images/headphones3.jpg"
+onclick="changeImage('headphones',2)">
+
+<img src="images/headphones4.jpg"
+onclick="changeImage('headphones',3)">
+
+</div>
+
+<h3>Headphones</h3>
+
+<p class="price">
+Rs. 2,499
+</p>
+
+<button
+class="buy-btn"
+onclick="openOrderForm('Headphones')">
+Buy Now
+</button>
+
+</div>
+
+
+
+<!-- GAMING KEYBOARD -->
+
+<div class="product">
+
+<div class="placeholder">
+⌨️
+</div>
+
+<h3>Gaming Keyboard</h3>
+
+<p class="price">
+Rs. 8,999
+</p>
+
+<button
+class="buy-btn"
+onclick="openOrderForm('Gaming Keyboard')">
+Buy Now
+</button>
+
+</div>
+
+
+
+<!-- BLUETOOTH SPEAKER -->
+
+<div class="product">
+
+<div class="placeholder">
+🔊
+</div>
+
+<h3>Bluetooth Speaker</h3>
+
+<p class="price">
+Rs. 4,999
+</p>
+
+<button
+class="buy-btn"
+onclick="openOrderForm('Bluetooth Speaker')">
+Buy Now
+</button>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- CONTACT -->
+
+<section id="contact"
+style="padding:40px 7%;text-align:center;">
+
+<h2>Contact MARKETO</h2>
+
+<p style="margin-top:10px;">
+For orders and information, contact us.
+</p>
+
+</section>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2026 MARKETO. All Rights Reserved.
+</p>
+
+</footer>
+
+
+
+<!-- IMAGE VIEWER -->
+
+<div id="galleryViewer" class="viewer">
+
+<span
+class="viewer-close"
+onclick="closeGallery()">
+×
+</span>
+
+<button
+class="viewer-prev"
+onclick="previousImage()">
+❮
+</button>
+
+<img
+id="viewerImage"
+alt="Product image"
+>
+
+<button
+class="viewer-next"
+onclick="nextImage()">
+❯
+</button>
+
+</div>
+
+
+
+<!-- ORDER FORM -->
+
+<div id="orderForm">
+
+<div class="order-box">
+
+<span
+class="close"
+onclick="closeOrderForm()">
+×
+</span>
+
+<h2>Place Order</h2>
+
+<p
+id="orderProduct"
+style="margin:10px 0 15px;font-weight:bold;">
+</p>
+
+<input
+type="text"
+id="customerName"
+placeholder="Your Name"
+>
+
+<input
+type="tel"
+id="customerPhone"
+placeholder="Phone Number"
+>
+
+<textarea
+id="customerAddress"
+placeholder="Complete Address">
+</textarea>
+
+<button
+class="place-order"
+onclick="placeOrder()">
+Place Order
+</button>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+
+/* SEARCH */
+
+function searchProducts(){
+
+    let searchText =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+    let products =
+        document.querySelectorAll(".product");
+
+    products.forEach(function(product){
+
+        let productName =
+            product
+            .querySelector("h3")
+            .innerText
+            .toLowerCase();
+
+        if(productName.includes(searchText)){
+
+            product.style.display="flex";
+
+        }else{
+
+            product.style.display="none";
+
+        }
+
+    });
+
+}
+
+
+
+/* PRODUCT GALLERIES */
+
+const galleries = {
+
+    airpods:[
+        "images/airpods1.jpg",
+        "images/airpods2.jpg",
+        "images/airpods3.jpg",
+        "images/airpods4.jpg"
+    ],
+
+    bemeBuds:[
+        "images/bemebuds1.webp",
+        "images/bemebuds2.webp",
+        "images/bemebuds3.jpg",
+        "images/bemebuds4.webp",
+        "images/bemebuds5.webp",
+        "images/bemebuds6.webp",
+        "images/bemebuds7.webp"
+    ],
+
+    audionic:[
+        "images/audionic1.webp",
+        "images/audionic2.webp",
+        "images/audionic3.webp",
+        "images/audionic4.webp",
+        "images/audionic5.webp",
+        "images/audionic6.webp"
+    ],
+
+    airpodsblack:[
+        "images/airpodsblack1.jpg",
+        "images/airpodsblack2.jpg",
+        "images/airpodsblack3.jpg",
+        "images/airpodsblack4.jpg"
+    ],
+
+    watch:[
+        "images/watch1.jpg",
+        "images/watch2.jpg",
+        "images/watch3.jpg",
+        "images/watch4.jpg"
+    ],
+
+    powerbank:[
+        "images/powerbank1.jpg",
+        "images/powerbank2.jpg",
+        "images/powerbank3.jpg",
+        "images/powerbank4.jpg"
+    ],
+
+    headphones:[
+        "images/headphones1.jpg",
+        "images/headphones2.jpg",
+        "images/headphones3.jpg",
+        "images/headphones4.jpg"
+    ]
+
+};
+
+
+
+let currentGallery="";
+
+let currentIndex=0;
+
+
+
+/* CHANGE MAIN IMAGE */
+
+function changeImage(type,index){
+
+    currentIndex=index;
+
+    let imageId;
+
+
+    if(type==="airpods"){
+
+        imageId="airpodsMain";
+
+    }
+
+    else if(type==="bemeBuds"){
+
+        imageId="bemeBudsMain";
+
+    }
+
+    else if(type==="audionic"){
+
+        imageId="audionicMain";
+
+    }
+
+    else if(type==="airpodsblack"){
+
+        imageId="airpodsBlackMain";
+
+    }
+
+    else if(type==="watch"){
+
+        imageId="watchMain";
+
+    }
+
+    else if(type==="powerbank"){
+
+        imageId="powerbankMain";
+
+    }
+
+    else{
+
+        imageId="headphonesMain";
+
+    }
+
+
+    document.getElementById(imageId).src =
+        galleries[type][index];
+
+}
+
+
+
+/* OPEN BIG IMAGE */
+
+function openGallery(type,index){
+
+    currentGallery=type;
+
+    currentIndex=index;
+
+    document.getElementById("viewerImage").src =
+        galleries[type][index];
+
+    document.getElementById("galleryViewer").style.display =
+        "flex";
+
+}
+
+
+
+/* CLOSE IMAGE */
+
+function closeGallery(){
+
+    document.getElementById("galleryViewer").style.display =
+        "none";
+
+}
+
+
+
+/* NEXT IMAGE */
+
+function nextImage(){
+
+    currentIndex++;
+
+    if(
+        currentIndex >=
+        galleries[currentGallery].length
+    ){
+
+        currentIndex=0;
+
+    }
+
+    document.getElementById("viewerImage").src =
+        galleries[currentGallery][currentIndex];
+
+}
+
+
+
+/* PREVIOUS IMAGE */
+
+function previousImage(){
+
+    currentIndex--;
+
+    if(currentIndex<0){
+
+        currentIndex =
+            galleries[currentGallery].length-1;
+
+    }
+
+    document.getElementById("viewerImage").src =
+        galleries[currentGallery][currentIndex];
+
+}
+
+
+
+/* ORDER FORM */
+
+let selectedProduct="";
+
+
+function openOrderForm(product){
+
+    selectedProduct=product;
+
+    document.getElementById("orderProduct").innerText =
+        "Product: " + product;
+
+    document.getElementById("orderForm").style.display =
+        "flex";
+
+}
+
+
+
+function closeOrderForm(){
+
+    document.getElementById("orderForm").style.display =
+        "none";
+
+}
+
+
+
+/* PLACE ORDER */
+
+function placeOrder(){
+
+    let name =
+        document
+        .getElementById("customerName")
+        .value
+        .trim();
+
+    let phone =
+        document
+        .getElementById("customerPhone")
+        .value
+        .trim();
+
+    let address =
+        document
+        .getElementById("customerAddress")
+        .value
+        .trim();
+
+
+    if(
+        name==="" ||
+        phone==="" ||
+        address===""
+    ){
+
+        alert("Please fill all details.");
+
+        return;
+
+    }
+
+
+    alert(
+        "Order received! Thank you " +
+        name +
+        " ❤️"
+    );
+
+
+    closeOrderForm();
+
+
+    document.getElementById("customerName").value="";
+
+    document.getElementById("customerPhone").value="";
+
+    document.getElementById("customerAddress").value="";
+
+}
+
+</script>
+
+
+</body>
+
+</html>
